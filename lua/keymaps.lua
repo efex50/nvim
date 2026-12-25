@@ -36,3 +36,4 @@ end, { desc = "File Browser like netrw" })
 -- Terminal
 map("n", "<leader>t", ":split term://$SHELL<CR>", opts)
 map("t", "<Esc><Esc>", "<C-\\><C-n>", opts)
+map({ "n", "t" }, "<M-r>", "<Cmd>TermRefresh<CR>", opts)

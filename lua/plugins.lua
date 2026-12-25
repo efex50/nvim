@@ -23,14 +23,14 @@ require("lazy").setup({
   { "williamboman/mason.nvim", opts = {} },
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
     build = ":TSUpdate",
     config = function()
-      local ok, ts = pcall(require, "nvim-treesitter.configs")
-      if ok then
-        ts.setup({
-          highlight = { enable = true },
-        })
-      end
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf)
+        end,
+      })
     end,
   },
   { "neovim/nvim-lspconfig" },

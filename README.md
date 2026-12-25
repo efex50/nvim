@@ -1,6 +1,12 @@
-ilk önce lazy.nvim indirilmeli
+# nvim
 
-```
-git clone https://github.com/folke/lazy.nvim ~/.local/share/nvim/lazy/lazy.nvim
+Kişisel Neovim yapılandırması.
+
+## Kurulum
+
+```sh
+git clone https://github.com/efex50/nvim ~/.config/nvim
+nvim
 ```
 
+`lazy.nvim` ilk açılışta otomatik olarak kurulur ve eklentileri indirir.

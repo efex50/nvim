@@ -1,52 +1,100 @@
--- Lazy yükle
+-- lazy.nvim bootstrap
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not vim.uv.fs_stat(lazypath) then
+  vim.fn.system({
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "https://github.com/folke/lazy.nvim.git",
+    "--branch=stable",
+    lazypath,
+  })
+end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-    {"ellisonleao/gruvbox.nvim",
-    priority = 1000, -- temalar için erken yüklenmesi önemli
+  {
+    "ellisonleao/gruvbox.nvim",
+    priority = 1000,
     config = function()
-        vim.cmd("colorscheme gruvbox")
-    end,},
-    {"williamboman/mason.nvim",opts={}},
-    {"nvim-treesitter/nvim-treesitter", build = ":TSUpdate"},
-    {"neovim/nvim-lspconfig"},
-    {"hrsh7th/nvim-cmp"},
-    {"hrsh7th/cmp-nvim-lsp"},
-    {"L3MON4D3/LuaSnip"},
-    {"nvim-lualine/lualine.nvim"},
-    {"nvim-tree/nvim-tree.lua"},
-{
-  'nvim-telescope/telescope.nvim',
-  dependencies = {
-    'nvim-lua/plenary.nvim',
-    'nvim-telescope/telescope-file-browser.nvim',
+      vim.cmd("colorscheme gruvbox")
+    end,
   },
-  config = function()
-    require('telescope').setup {
-    defaults = {
-        sorting_strategy = "ascending",
-        layout_config = {
-            prompt_position = "top" 
-        }
-    },  
-    extensions = {
-        file_browser = {
+  { "williamboman/mason.nvim", opts = {} },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    build = ":TSUpdate",
+    config = function()
+      local ok, ts = pcall(require, "nvim-treesitter.configs")
+      if ok then
+        ts.setup({
+          highlight = { enable = true },
+        })
+      end
+    end,
+  },
+  { "neovim/nvim-lspconfig" },
+  {
+    "hrsh7th/nvim-cmp",
+    dependencies = {
+      "hrsh7th/cmp-nvim-lsp",
+      "hrsh7th/cmp-buffer",
+      "hrsh7th/cmp-path",
+      "L3MON4D3/LuaSnip",
+      "saadparwaiz1/cmp_luasnip",
+    },
+    config = function()
+      local cmp = require("cmp")
+      cmp.setup({
+        snippet = {
+          expand = function(args)
+            require("luasnip").lsp_expand(args.body)
+          end,
+        },
+        mapping = cmp.mapping.preset.insert({
+          ["<C-Space>"] = cmp.mapping.complete(),
+          ["<Tab>"] = cmp.mapping.select_next_item(),
+          ["<S-Tab>"] = cmp.mapping.select_prev_item(),
+          ["<CR>"] = cmp.mapping.confirm({ select = true }),
+          ["<S-k>"] = cmp.mapping.scroll_docs(-4),
+          ["<S-j>"] = cmp.mapping.scroll_docs(4),
+        }),
+        sources = {
+          { name = "nvim_lsp" },
+          { name = "luasnip" },
+          { name = "buffer" },
+          { name = "path" },
+        },
+      })
+    end,
+  },
+  {
+    "nvim-telescope/telescope.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-telescope/telescope-file-browser.nvim",
+    },
+    config = function()
+      require("telescope").setup({
+        defaults = {
+          sorting_strategy = "ascending",
+          layout_config = {
+            prompt_position = "top",
+          },
+        },
+        extensions = {
+          file_browser = {
             hijack_netrw = true,
             hidden = true,
-            grouped = true,       -- groups files/folders like netrw
+            grouped = true,
             respect_gitignore = false,
-            add_dirs = true,      -- allows `..` style directory entries
+            add_dirs = true,
             dir_icon = "",
-            -- You can define custom keymaps here
-        }
-      }
-    }
-
-    require('telescope').load_extension 'file_browser'
-  end
-}
-
+          },
+        },
+      })
+      require("telescope").load_extension("file_browser")
+    end,
+  },
+  { "efex50/termmouse.nvim", opts = {} },
 })
-
-

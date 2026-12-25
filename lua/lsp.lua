@@ -1,7 +1,11 @@
-local lspconfig = require("lspconfig")
+local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+vim.lsp.config("*", {
+  capabilities = capabilities,
+})
 
 -- Rust
-lspconfig.rust_analyzer.setup({
+vim.lsp.config("rust_analyzer", {
   settings = {
     ["rust-analyzer"] = {
       cargo = { allFeatures = true },
@@ -11,42 +15,45 @@ lspconfig.rust_analyzer.setup({
 })
 
 -- Python
-lspconfig.pyright.setup({})
+vim.lsp.config("pyright", {})
 
 -- JavaScript / TypeScript
-lspconfig.ts_ls.setup({
-  filetypes = {"javascript", "typescript", "javascriptreact", "typescriptreact"},
+vim.lsp.config("ts_ls", {
+  filetypes = { "javascript", "typescript", "javascriptreact", "typescriptreact" },
 })
 
-
 -- Lua
-lspconfig.lua_ls.setup({
+vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
       runtime = {
-        -- Neovim LuaJIT kullanır
-        version = 'LuaJIT',
+        version = "LuaJIT",
       },
       diagnostics = {
-        -- `vim` global'ını tanı (yoksa uyarı verir)
-        globals = { 'vim' },
+        globals = { "vim" },
       },
       workspace = {
-        -- Neovim runtime'ını LSP'ye tanıt
         library = vim.api.nvim_get_runtime_file("", true),
         checkThirdParty = false,
       },
       telemetry = {
-        enable = false, -- Microsoft’a veri göndermesin
+        enable = false,
       },
     },
   },
 })
 
+-- C / C++
+vim.lsp.config("clangd", {
+  cmd = { "clangd" },
+  filetypes = { "c", "cpp", "objc", "objcpp" },
+  root_markers = { "compile_commands.json", "compile_flags.txt", ".git" },
+})
 
-lspconfig.clangd.setup {
-    cmd = { "clangd" },
-    filetypes = { "c", "cpp", "objc", "objcpp" },
-    root_dir = lspconfig.util.root_pattern("compile_commands.json", "compile_flags.txt", ".git"),
-}
-
+vim.lsp.enable({
+  "rust_analyzer",
+  "pyright",
+  "ts_ls",
+  "lua_ls",
+  "clangd",
+})

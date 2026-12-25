@@ -6,4 +6,6 @@ vim.opt.expandtab = true
 vim.opt.termguicolors = true
 vim.opt.mouse = "a"
 vim.opt.clipboard = "unnamedplus"
-
+vim.opt.virtualedit = "onemore"
+vim.opt.updatetime = 500
+vim.opt.laststatus = 3

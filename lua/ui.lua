@@ -141,3 +141,15 @@ local function term_refresh()
 end
 
 vim.api.nvim_create_user_command("TermRefresh", term_refresh, {})
+
+local M = {}
+
+function M.is_term_theme_enabled()
+  return not term_theme_disabled
+end
+
+function M.toggle_term_theme()
+  set_term_theme(not term_theme_disabled)
+end
+
+return M

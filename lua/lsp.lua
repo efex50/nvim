@@ -78,6 +78,20 @@ local function complete_servers(lead)
   end, servers)
 end
 
+local M = {}
+
+function M.is_enabled()
+  return lsp_enabled
+end
+
+function M.set(enable, name)
+  set_lsp(enable, name)
+end
+
+function M.toggle()
+  set_lsp(not lsp_enabled)
+end
+
 vim.api.nvim_create_user_command("LspOn", function(opts)
   set_lsp(true, opts.args)
 end, { nargs = "?", complete = complete_servers })
@@ -87,5 +101,7 @@ vim.api.nvim_create_user_command("LspOff", function(opts)
 end, { nargs = "?", complete = complete_servers })
 
 vim.api.nvim_create_user_command("LspToggle", function()
-  set_lsp(not lsp_enabled)
+  M.toggle()
 end, {})
+
+return M

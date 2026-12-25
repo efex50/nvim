@@ -33,6 +33,11 @@ map("n", "<BS>", function()
   })
 end, { desc = "File Browser like netrw" })
 
+-- Ayarlar menüsü
+map("n", "<leader>-", function()
+  require("settings_menu").open()
+end, opts)
+
 -- Terminal
 map("n", "<leader>t", ":split term://$SHELL<CR>", opts)
 map("t", "<Esc><Esc>", "<C-\\><C-n>", opts)

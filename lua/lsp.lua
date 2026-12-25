@@ -50,10 +50,42 @@ vim.lsp.config("clangd", {
   root_markers = { "compile_commands.json", "compile_flags.txt", ".git" },
 })
 
-vim.lsp.enable({
+local servers = {
   "rust_analyzer",
   "pyright",
   "ts_ls",
   "lua_ls",
   "clangd",
-})
+}
+
+local lsp_enabled = false
+
+local function set_lsp(enable, name)
+  local targets = (name and name ~= "") and { name } or servers
+  vim.lsp.enable(targets, enable)
+  if not name or name == "" then
+    lsp_enabled = enable
+  end
+  vim.notify(
+    string.format("LSP %s: %s", enable and "açıldı" or "kapatıldı", table.concat(targets, ", ")),
+    vim.log.levels.INFO
+  )
+end
+
+local function complete_servers(lead)
+  return vim.tbl_filter(function(s)
+    return vim.startswith(s, lead)
+  end, servers)
+end
+
+vim.api.nvim_create_user_command("LspOn", function(opts)
+  set_lsp(true, opts.args)
+end, { nargs = "?", complete = complete_servers })
+
+vim.api.nvim_create_user_command("LspOff", function(opts)
+  set_lsp(false, opts.args)
+end, { nargs = "?", complete = complete_servers })
+
+vim.api.nvim_create_user_command("LspToggle", function()
+  set_lsp(not lsp_enabled)
+end, {})

@@ -22,7 +22,7 @@ map("n", "<leader>c", ":ClearTab<CR>", opts)
 map("n", "e", "el", opts)
 map("n", "ı", "i", opts)
 
--- Dosya gezgini
+-- Dosya gezgini & buffer seçici
 map("n", "<BS>", function()
   require("telescope").extensions.file_browser.file_browser({
     path = vim.fn.expand("%:p:h"),
@@ -32,6 +32,10 @@ map("n", "<BS>", function()
     respect_gitignore = false,
   })
 end, { desc = "File Browser like netrw" })
+
+map("n", "<leader><BS>", function()
+  require("telescope.builtin").buffers()
+end, { desc = "Telescope buffers" })
 
 -- Ayarlar menüsü
 map("n", "<leader>-", function()

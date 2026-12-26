@@ -94,6 +94,18 @@ require("lazy").setup({
         },
       })
       require("telescope").load_extension("file_browser")
+
+      local function load_nvgui_ext()
+        if pcall(require, "nvgui") then
+          pcall(require("telescope").load_extension, "nvgui")
+        end
+      end
+      load_nvgui_ext()
+      vim.api.nvim_create_autocmd("UIEnter", {
+        callback = function()
+          vim.schedule(load_nvgui_ext)
+        end,
+      })
     end,
   },
   { "efex50/termmouse.nvim", opts = {} },

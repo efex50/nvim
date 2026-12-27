@@ -1,1 +1,5 @@
-lazy_lock.json
+# Depo ~/.local/share/nvim içinde durabilir; oradaki indirilen dosyalar izlenmez.
+/lazy/
+/mason/
+/site/
+/telescope_history

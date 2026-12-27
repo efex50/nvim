@@ -1,4 +1,5 @@
 require("options")
+require("clipboard")
 require("keymaps")
 require("plugins")
 require("lsp")

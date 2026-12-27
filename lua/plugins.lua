@@ -1,7 +1,7 @@
 -- lazy.nvim bootstrap
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
-  vim.fn.system({
+  local out = vim.fn.system({
     "git",
     "clone",
     "--filter=blob:none",
@@ -9,6 +9,9 @@ if not vim.uv.fs_stat(lazypath) then
     "--branch=stable",
     lazypath,
   })
+  if vim.v.shell_error ~= 0 then
+    error("lazy.nvim indirilemedi, nvim'i yeniden açınca tekrar denenir:\n" .. out, 0)
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 
@@ -81,8 +84,29 @@ require("lazy").setup({
       "nvim-telescope/telescope-file-browser.nvim",
     },
     config = function()
+      -- Video ve müzik metin olarak açılmasın: nvgui penceresinde <CR> oynatır.
+      local function open_entry(prompt_bufnr)
+        local actions = require("telescope.actions")
+        local entry = require("telescope.actions.state").get_selected_entry()
+        local path = entry and (entry.path or entry.filename)
+        local ok, nvgui = pcall(require, "nvgui")
+        if ok and nvgui.is_attached() and type(path) == "string" then
+          local kind = require("nvgui.open").kind(path)
+          if kind == "video" or kind == "music" then
+            actions.close(prompt_bufnr)
+            nvgui.open(path)
+            return
+          end
+        end
+        actions.select_default(prompt_bufnr)
+      end
+
       require("telescope").setup({
         defaults = {
+          mappings = {
+            i = { ["<CR>"] = open_entry },
+            n = { ["<CR>"] = open_entry },
+          },
           sorting_strategy = "ascending",
           layout_config = {
             prompt_position = "top",

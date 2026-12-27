@@ -12,6 +12,12 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- nvgui kendi Lua dizinini bu dosyadan önce rtp'ye ekler; lazy.nvim rtp'yi
+-- sıfırladığı için dizini koru (yoksa Telescope resim/PDF önizlemesi yüklenmez).
+local nvgui_paths = vim.tbl_map(function(file)
+  return vim.fn.fnamemodify(file, ":h:h:h")
+end, vim.api.nvim_get_runtime_file("lua/nvgui/init.lua", false))
+
 require("lazy").setup({
   {
     "ellisonleao/gruvbox.nvim",
@@ -109,4 +115,6 @@ require("lazy").setup({
     end,
   },
   { "efex50/termmouse.nvim", opts = {} },
+}, {
+  performance = { rtp = { paths = nvgui_paths } },
 })

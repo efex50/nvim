@@ -13,5 +13,6 @@
   "plenary.nvim": { "branch": "master", "commit": "b9fd5226c2f76c951fc8ed5923d85e4de065e509" },
   "telescope-file-browser.nvim": { "branch": "master", "commit": "7bf55ed0ff5be182ad3301cff266581fc1c56cce" },
   "telescope.nvim": { "branch": "master", "commit": "b4da76be54691e854d3e0e02c36b0245f945c2c7" },
-  "termmouse.nvim": { "branch": "main", "commit": "26fc10451910270347ce7859ba8165ca60b58d46" }
+  "termmouse.nvim": { "branch": "main", "commit": "26fc10451910270347ce7859ba8165ca60b58d46" },
+  "ytmusic.nvim": { "branch": "main", "commit": "6e457b9f9b1cae4a8578189478194201ec5076b0" }
 }

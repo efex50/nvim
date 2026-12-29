@@ -139,6 +139,7 @@ require("lazy").setup({
     end,
   },
   { "efex50/termmouse.nvim", opts = {} },
+  { "efex50/ytmusic.nvim", cmd = "YTMusic", opts = {} },
 }, {
   performance = { rtp = { paths = nvgui_paths } },
 })

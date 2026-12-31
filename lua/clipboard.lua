@@ -5,6 +5,11 @@ if vim.fn.has("linux") == 0 or vim.env.WAYLAND_DISPLAY or vim.env.DISPLAY then
   return
 end
 
+-- nvgui içinde panoyu nvgui sağlar (uzak pencerede de); OSC 52 orada bir yere ulaşmaz.
+if #vim.api.nvim_get_runtime_file("lua/nvgui/init.lua", false) > 0 then
+  return
+end
+
 local osc52 = require("vim.ui.clipboard.osc52")
 local cache = { ["+"] = { { "" }, "v" }, ["*"] = { { "" }, "v" } }
 
